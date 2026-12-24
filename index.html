@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC Energy Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>ENERGIX</h2>
+                <p>SMART MONITORING</p>
+            </div>
+        </div>
+
+        <div class="menu-title">WORKSPACE</div>
+
+        <nav>
+            <a href="#" class="nav-item active">
+                <span>◫</span> Overview
+            </a>
+            <a href="#analytics" class="nav-item">
+                <span>▥</span> Analytics
+            </a>
+            <a href="#settings" class="nav-item">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="online-dot"></div>
+                <div>
+                    <strong>System Online</strong>
+                    <small>ESP32-S3 Controller</small>
+                </div>
+            </div>
+            <p class="version">AC ENERGY MANAGEMENT · V1.0</p>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+                <h1>Energy Overview</h1>
+                <p class="subtitle">Intelligent air conditioning energy management</p>
+            </div>
+
+            <div class="header-right">
+                <div class="live-status">
+                    <span class="online-dot"></span>
+                    LIVE MONITORING
+                </div>
+                <div class="date-box">
+                    <strong id="clock">--:--:--</strong>
+                    <small id="date">Loading...</small>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- MAIN ENERGY SECTION -->
+        <section class="hero-grid">
+
+            <div class="energy-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">TOTAL ENERGY CONSUMPTION</p>
+                        <h2>AC Energy Usage</h2>
+                    </div>
+                    <span class="card-icon">ϟ</span>
+                </div>
+
+                <div class="energy-value">
+                    <span id="energy">4.82</span>
+                    <small>kWh</small>
+                </div>
+
+                <p class="energy-description">
+                    Today's accumulated AC energy consumption
+                </p>
+
+                <div class="energy-progress">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+
+                <div class="progress-info">
+                    <span>Daily reference: 10 kWh</span>
+                    <strong id="energy-percent">48.2%</strong>
+                </div>
+
+                <div class="energy-bottom">
+                    <div>
+                        <small>ENERGY STATUS</small>
+                        <strong>Monitoring Active</strong>
+                    </div>
+                    <div>
+                        <small>MONITORING TYPE</small>
+                        <strong>Real-time</strong>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="ac-card">
+                <div class="ac-heading">
+                    <div>
+                        <p class="eyebrow">CLIMATE CONTROL</p>
+                        <h2>Air Conditioner</h2>
+                    </div>
+                    <span class="ac-status" id="acStatus">ON</span>
+                </div>
+
+                <div class="ac-visual">
+                    <div class="ac-glow"></div>
+                    <div class="ac-machine">
+                        <div class="ac-machine-top"></div>
+                        <div class="ac-vent"></div>
+                        <div class="ac-light"></div>
+                    </div>
+                    <div class="air-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="ac-control">
+                    <div>
+                        <strong id="acText">Cooling Active</strong>
+                        <small>Air conditioning control</small>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="acToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SENSOR CARDS -->
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <h2>Environmental Monitoring</h2>
+                    <p>Live sensor readings from the room</p>
+                </div>
+                <span class="live-tag">● LIVE DATA</span>
+            </div>
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card temperature">
+                    <div class="sensor-top">
+                        <div class="sensor-symbol">°C</div>
+                        <span class="sensor-label">TEMPERATURE</span>
+                    </div>
+                    <div class="sensor-value">
+                        <span id="temperature">26.5</span><small>°C</small>
+                    </div>
+                    <p>Room temperature</p>
+                    <div class="sensor-footer">
+                        <span class="mini-line"></span>
+                        <span>Temperature sensor · SHT31</span>
+                    </div>
+                </div>
+
+
+                <div class="sensor-card humidity">
+                    <div class="sensor-top">
+                        <div class="sensor-symbol">%</div>
+                        <span class="sensor-label">HUMIDITY</span>
+                    </div>
+                    <div class="sensor-value">
+                        <span id="humidity">58</span><small>%</small>
+                    </div>
+                    <p>Relative humidity</p>
+                    <div class="sensor-footer">
+                        <span class="mini-line"></span>
+                        <span>Humidity sensor · SHT31</span>
+                    </div>
+                </div>
+
+
+                <div class="sensor-card occupancy">
+                    <div class="sensor-top">
+                        <div class="sensor-symbol">⌁</div>
+                        <span class="sensor-label">ROOM OCCUPANCY</span>
+                    </div>
+                    <div class="sensor-value occupancy-value">
+                        <span id="occupancy">DETECTED</span>
+                    </div>
+                    <p>Human presence detection</p>
+                    <div class="sensor-footer">
+                        <span class="radar-dot"></span>
+                        <span>mmWave Radar · LD2461</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- BOTTOM SECTION -->
+        <section class="bottom-grid" id="analytics">
+
+            <div class="chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Energy Analytics</h2>
+                        <p>Illustrative hourly AC energy usage</p>
+                    </div>
+                    <span class="chart-unit">kWh</span>
+                </div>
+
+                <div class="chart">
+                    <div class="y-labels">
+                        <span>1.0</span>
+                        <span>0.7</span>
+                        <span>0.4</span>
+                        <span>0.0</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="chart-lines">
+                            <span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+
+                        <div class="bars" id="bars">
+                            <div class="bar-group"><div class="bar" style="height:35%"></div><small>08</small></div>
+                            <div class="bar-group"><div class="bar" style="height:55%"></div><small>09</small></div>
+                            <div class="bar-group"><div class="bar" style="height:45%"></div><small>10</small></div>
+                            <div class="bar-group"><div class="bar" style="height:75%"></div><small>11</small></div>
+                            <div class="bar-group"><div class="bar" style="height:65%"></div><small>12</small></div>
+                            <div class="bar-group"><div class="bar" style="height:90%"></div><small>13</small></div>
+                            <div class="bar-group"><div class="bar" style="height:60%"></div><small>14</small></div>
+                            <div class="bar-group"><div class="bar" style="height:40%"></div><small>15</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="radar-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Smart Detection</h2>
+                        <p>Radar sensor monitoring</p>
+                    </div>
+                </div>
+
+                <div class="radar-visual">
+                    <div class="radar-circle circle-one"></div>
+                    <div class="radar-circle circle-two"></div>
+                    <div class="radar-circle circle-three"></div>
+                    <div class="radar-center">⌁</div>
+                    <div class="radar-sweep"></div>
+                </div>
+
+                <div class="detection-info">
+                    <span class="online-dot"></span>
+                    <div>
+                        <strong id="radarText">Presence Detected</strong>
+                        <small>mmWave radar sensor active</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>ENERGIX · INTELLIGENT ENERGY MANAGEMENT</span>
+            <span>POWERED BY ESP32-S3</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<script>
+    // CLOCK
+    function updateClock() {
+        const now = new Date();
+
+        document.getElementById("clock").textContent =
+            now.toLocaleTimeString("en-IN");
+
+        document.getElementById("date").textContent =
+            now.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+
+    // AC CONTROL
+    const toggle = document.getElementById("acToggle");
+
+    toggle.addEventListener("change", function () {
+        const status = this.checked;
+
+        document.getElementById("acStatus").textContent =
+            status ? "ON" : "OFF";
+
+        document.getElementById("acText").textContent =
+            status ? "Cooling Active" : "AC Switched Off";
+    });
+
+
+    // DEMO SENSOR VALUES
+    // Replace these simulated values with ESP32 sensor data.
+
+    let energy = 4.82;
+
+    function updateDemoData() {
+
+        const temperature =
+            (25 + Math.random() * 3).toFixed(1);
+
+        const humidity =
+            Math.floor(52 + Math.random() * 13);
+
+        document.getElementById("temperature").textContent =
+            temperature;
+
+        document.getElementById("humidity").textContent =
+            humidity;
+
+    }
+
+    setInterval(updateDemoData, 3000);
+
+    // DEMO ENERGY VALUE
+    function updateEnergy() {
+        energy += Math.random() * 0.005;
+
+        document.getElementById("energy").textContent =
+            energy.toFixed(2);
+
+        const percent = Math.min((energy / 10) * 100, 100);
+
+        document.getElementById("progress").style.width =
+            percent + "%";
+
+        document.getElementById("energy-percent").textContent =
+            percent.toFixed(1) + "%";
+    }
+
+    setInterval(updateEnergy, 5000);
+
+
+    // DEMO RADAR STATUS
+    // Actual presence must come from the mmWave sensor.
+
+</script>
+
+</body>
+</html>
